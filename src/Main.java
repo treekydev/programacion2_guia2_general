@@ -38,5 +38,17 @@ public class Main {
         }
 
         System.out.println(cuenta1);
+
+        Libro libro1 = new Libro("El Quijote", "Miguel de Cervantes", 500, 10);
+        Libro libro2 = new Libro("Cien años de soledad", "Gabriel Garcia Marquez", 700, 5);
+
+        System.out.println(libro1);
+        System.out.println(libro2);
+
+        libro1.venderCopias(3);
+        System.out.println(libro1);
+        libro2.venderCopias(8);
+        libro2.reponerStock(5);
+        System.out.println(libro2);
     }
 }
