@@ -14,5 +14,29 @@ public class Main {
         sb.append("El salario anual de ").append(empleado1.getNombre())
                 .append(" es de $").append(empleado1.calcularSalarioAnual());
         System.out.println(sb);
+
+        // Ejercicio 2. Modelar cuenta bancaria con credito y deposito
+        CuentaBancaria cuenta1 = new CuentaBancaria(1, "Superville", 15000);
+
+        // Operacion de credito de 2500
+        try {
+            cuenta1.credito(2500);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        double debito1 = 1500;
+        double debito2 = 30000;
+        double nuevoDisponible = cuenta1.debito(debito1);
+
+        try {
+            System.out.println("Se realizo un retiro en la cuenta de $" + debito1 + " - Nuevo saldo disponible $" + nuevoDisponible);
+            cuenta1.debito(debito2);
+            System.out.println("Se realizo un retiro en la cuenta de $" + debito2 + " - Nuevo saldo disponible $" + nuevoDisponible);
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println(cuenta1);
     }
 }
